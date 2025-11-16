@@ -1,223 +1,141 @@
-# Datenbank-Modellierung Lerneinheiten - Anleitung
+# AEuP11 Simulation ERD
 
-## Beschreibung
-Interaktive Lerneinheiten zur Datenbank-Modellierung für eine Schuldatenbank:
-1. **ER-Diagramm erstellen** - Schrittweise Erstellung eines ER-Diagramms
-2. **Logisches Modell** - Transformation vom ER-Diagramm zum logischen Modell (Relationen)
+Interactive learning tool for creating and understanding Entity Relationship Diagrams (ERD) and their transformation into logical relational models.
 
-## Funktionen
+## Overview
 
-### Lerneinheit 1: ER-Diagramm erstellen
+This project provides two interactive simulations for database design education:
 
-**Schritt 1: Entitätsmengen identifizieren**
-- Identifikation der Entitätsmengen: Lehrkraft, Klasse, Schüler*in
-- Darstellung als Rechtecke im ER-Diagramm
+1. **ER Diagram Creation** - Step-by-step guide for building an ER diagram from a text description
+2. **Logical Model Transformation** - Interactive demonstration of converting an ER diagram into a relational database schema
 
-**Schritt 2: Beziehungen identifizieren**
-- Beziehungen: unterrichtet, Klassenleitung, besucht, ist Klassensprecher*in
-- Darstellung als Rauten und Verbindung mit Entitäten
+## Features
 
-**Schritt 3: Kardinalitäten aus dem Text ermitteln**
-- Nur die **direkt aus dem Text ersichtlichen** Kardinalitäten werden angezeigt
-- Beispiele: "mehrere Klassen" → n, "der Klassensprecher*in der Klasse" → 1:1
-- Unterscheidung zwischen expliziten und impliziten Kardinalitäten
+### ER Diagram Creation ([index.html](index.html))
+- Interactive step-by-step tutorial for creating ER diagrams
+- Real-world school management scenario (teachers, classes, students)
+- Visual highlighting of entities, relationships, and cardinalities in the text
+- Progress tracking with step-by-step guidance
+- SVG-based diagram rendering
+- Bootstrap-based responsive design
 
-**Schritt 4: Vollständige Kardinalitäten vergeben**
-- Alle fehlenden Kardinalitäten werden logisch ergänzt
-- Vervollständigung des ER-Diagramms
+### Logical Model Transformation ([logisches_modell.html](logisches_modell.html))
+- Converts ER diagrams into relational table schemas
+- Visual representation of tables with primary and foreign keys
+- Text notation for database relations
+- Step-by-step transformation process
+- Interactive controls for navigating through the conversion steps
 
-### Lerneinheit 2: Logisches Modell (Transformation)
+## Getting Started
 
-**Schritt 0: Ausgangssituation**
-- Anzeige des vollständigen ER-Diagramms als Basis
+### Prerequisites
+- A modern web browser (Chrome, Firefox, Safari, Edge)
+- No server installation required - runs entirely in the browser
 
-**Schritt 1: Entitätsmengen zu Relationen mit Attributen**
-- Jede Entitätsmenge wird zu einer Relation
-- Attribute der Entitätsmengen werden übernommen
-- z.B. Lehrkraft(Name, Vorname)
+### Installation
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/yourusername/AEuP11_Simulation_ERD.git
+   ```
 
-**Schritt 2: Primärschlüssel festlegen**
-- Jede Relation erhält einen Primärschlüssel (unterstrichen)
-- z.B. Lehrkraft(<u>LehrkraftID</u>, Name, Vorname)
-- **Grafische Darstellung:** Primärschlüssel werden unterstrichen angezeigt
+2. Navigate to the project directory:
+   ```bash
+   cd AEuP11_Simulation_ERD
+   ```
 
-**Schritt 3: 1:n und 1:1 Beziehungen als Fremdschlüssel**
-- "leitet" (1:n) → Fremdschlüssel in Klasse
-- "besucht" (n:1) → Fremdschlüssel in Schueler
-- "ist Klassensprecher" (1:1) → Fremdschlüssel in Klasse
-- Fremdschlüssel werden mit ↑ markiert
-- **Grafische Darstellung:** Verbindungslinien zwischen Fremdschlüssel und referenziertem Primärschlüssel mit Kardinalitäten (z.B. 1:n, 1:1, n:1)
+3. Open the HTML files in your browser:
+   - For ER Diagram creation: Open `index.html`
+   - For Logical Model transformation: Open `logisches_modell.html`
 
-**Schritt 4: n:m Beziehung als neue Relation**
-- "unterrichtet" (m:n) → neue Relation: Lehrkraft_unterrichtet_Klasse
-- Zusammengesetzter Primärschlüssel aus beiden Fremdschlüsseln
+## Project Structure
 
-**Schritt 5: Vollständiges logisches Modell**
-- Übersicht über das fertige logische Modell
-- Bereit für die Überführung in ein physisches Datenbankschema
-
-## Dateien
-
-### Lerneinheit 1: ER-Diagramm
-- `index.html` - Hauptdatei für ER-Diagramm-Erstellung
-- `style.css` - Stylesheet für das ER-Diagramm
-- `script.js` - JavaScript für ER-Diagramm Interaktivität
-
-### Lerneinheit 2: Logisches Modell
-- `logisches_modell.html` - Hauptdatei für logisches Modell
-- `logisches_modell_style.css` - Stylesheet für logisches Modell
-- `logisches_modell_script.js` - JavaScript für Transformation zum logischen Modell
-
-## Installation in Moodle 5.0
-
-Beide Lerneinheiten können separat oder nacheinander in Moodle eingebunden werden.
-
-### Methode 1: Als Textfeld/HTML-Block
-
-**Für ER-Diagramm:**
-1. Öffnen Sie Ihren Moodle-Kurs
-2. Aktivieren Sie "Bearbeiten einschalten"
-3. Fügen Sie eine neue Aktivität "Textfeld" oder "HTML" hinzu
-4. Kopieren Sie den Inhalt der drei Dateien wie folgt:
-
-```html
-<!-- Fügen Sie im HTML-Editor ein: -->
-
-<!-- CSS einbinden -->
-<style>
-[Inhalt von style.css hier einfügen]
-</style>
-
-<!-- HTML-Struktur -->
-[Inhalt des <body>-Tags aus index.html hier einfügen]
-
-<!-- JavaScript einbinden -->
-<script>
-[Inhalt von script.js hier einfügen]
-</script>
+```
+AEuP11_Simulation_ERD/
+│
+├── index.html                      # ER diagram creation interface
+├── script.js                       # ER diagram logic
+├── style.css                       # ER diagram styles
+│
+├── logisches_modell.html          # Logical model transformation interface
+├── logisches_modell_script.js     # Logical model logic
+├── logisches_modell_style.css     # Logical model styles
+│
+└── README.md                       # This file
 ```
 
-**Für Logisches Modell:**
-Wiederholen Sie die Schritte mit den entsprechenden Dateien:
-- `logisches_modell_style.css`
-- `logisches_modell.html`
-- `logisches_modell_script.js`
+## Usage
 
-### Methode 2: Als externe Dateien hochladen
+### Creating an ER Diagram
+1. Open [index.html](index.html) in your browser
+2. Read the information text describing the school management scenario
+3. Click "Start" to begin the step-by-step process
+4. Follow the instructions for each step
+5. Watch as the ER diagram is built progressively
+6. Use "Zurück" (Back) and navigation buttons to review steps
 
-**Für jede Lerneinheit:**
-1. Laden Sie die entsprechenden Dateien in den Moodle-Dateibereich hoch
-2. Erstellen Sie eine "Seite" oder "Textfeld"-Aktivität
-3. Binden Sie die Dateien ein
+### Transforming to Logical Model
+1. Open [logisches_modell.html](logisches_modell.html) in your browser
+2. Review the ER diagram shown
+3. Click "Start" to begin the transformation process
+4. Follow the step-by-step conversion to relational tables
+5. Observe both graphical and text notation formats
 
-**Beispiel für ER-Diagramm:**
-```html
-<link rel="stylesheet" href="[URL zu style.css]">
-<script src="[URL zu script.js]"></script>
+## Technologies Used
 
-<!-- HTML-Struktur hier einfügen -->
-```
+- HTML5
+- CSS3
+- JavaScript (Vanilla)
+- Bootstrap 5.3.0
+- SVG for diagram rendering
 
-**Beispiel für Logisches Modell:**
-```html
-<link rel="stylesheet" href="[URL zu logisches_modell_style.css]">
-<script src="[URL zu logisches_modell_script.js]"></script>
+## Educational Context
 
-<!-- HTML-Struktur hier einfügen -->
-```
+This project is designed for database design courses, specifically:
+- Understanding ER modeling concepts
+- Identifying entities, relationships, and cardinalities from text
+- Converting conceptual ER diagrams to logical relational schemas
+- Learning database normalization principles
 
-### Methode 3: Als H5P-Content oder SCORM (erweitert)
-Für fortgeschrittene Nutzer können die Dateien in ein H5P- oder SCORM-Paket verpackt werden.
+## Key Concepts Covered
 
-### Empfohlene Reihenfolge
-1. Zuerst: ER-Diagramm Lerneinheit (`index.html`)
-2. Danach: Logisches Modell Lerneinheit (`logisches_modell.html`)
+- **Entities**: Lehrkraft (Teacher), Klasse (Class), Schüler (Student)
+- **Relationships**: unterrichtet (teaches), Klassenleitung (class leadership), besucht (attends), Klassensprecher (class representative)
+- **Cardinalities**: 1:1, 1:n, n:m relationships
+- **Attributes**: Primary keys, foreign keys
+- **Relational Schema Notation**: Underlining for primary keys, arrows for foreign keys
 
-Die zweite Lerneinheit baut auf dem Verständnis der ersten auf.
+## License
 
-## Technische Details
+This project is part of the AEuP11 course materials.
 
-### Browser-Kompatibilität
+## Contributing
 
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
+This is an educational project. For suggestions or improvements, please contact the course instructors.
 
-### Responsive Design
-Die Anwendung ist vollständig responsiv und funktioniert auf:
+## Author
 
-- Desktop-PCs
-- Tablets
-- Smartphones
+Created for AEuP11 Database Design course
 
-### Barrierefreiheit
+---
 
-- Semantisches HTML5
-- Ausreichende Farbkontraste
-- Klare Schriftgrößen
+## German Version / Deutsche Version
 
-## Anpassungen
+# AEuP11 Simulation ERD
 
-### Anpassungen ER-Diagramm (index.html, style.css, script.js)
+Interaktives Lerntool zur Erstellung und zum Verständnis von Entity-Relationship-Diagrammen (ERD) und deren Transformation in logische relationale Modelle.
 
-**Farben ändern**
-In der `style.css` können Sie folgende CSS-Klassen anpassen:
+## Verwendung
 
-- `.er-entity` - Farbe der Entitäts-Rechtecke
-- `.er-relation` - Farbe der Beziehungs-Rauten
-- `.btn-primary` - Farbe der Buttons
+### ER-Diagramm erstellen
+1. Öffnen Sie [index.html](index.html) im Browser
+2. Lesen Sie den Informationstext zum Schul-Szenario
+3. Klicken Sie auf "Start", um den schrittweisen Prozess zu beginnen
+4. Folgen Sie den Anweisungen für jeden Schritt
+5. Beobachten Sie, wie das ER-Diagramm schrittweise aufgebaut wird
 
-**Text anpassen**
-Im `index.html` können Sie den Informationstext und die Schritt-Beschreibungen anpassen.
-
-**Diagramm-Layout**
-In der `script.js` können Sie die Positionen der Entitäten und Beziehungen über die x und y Koordinaten ändern:
-
-```javascript
-const entities = [
-    { id: 'lehrkraft', name: 'Lehrkraft', x: 150, y: 200 },
-    { id: 'klasse', name: 'Klasse', x: 400, y: 200 },
-    { id: 'schueler', name: 'Schüler*in', x: 650, y: 200 }
-];
-```
-
-**Kardinalitäten-Logik**
-Jede Kardinalität in `script.js` hat eine `fromText`-Eigenschaft:
-- `fromText: true` - wird in Schritt 3 angezeigt (direkt aus dem Text)
-- `fromText: false` - wird erst in Schritt 4 angezeigt (logisch ergänzt)
-
-### Anpassungen Logisches Modell (logisches_modell_*.*)
-
-**Farben und Darstellung ändern**
-In der `logisches_modell_style.css` können Sie anpassen:
-
-- `.relation-item` - Darstellung der Relationen (Text-Notation)
-- `.table-schema` - Darstellung der Tabellen (Grafische Notation)
-- `.primary-key` - Farbe und Stil der Primärschlüssel (unterstrichen)
-- `.foreign-key` - Farbe und Stil der Fremdschlüssel (mit ↑ Pfeil)
-
-**Schritte und Transformationen anpassen**
-In der `logisches_modell_script.js` im `steps`-Array können Sie:
-
-- Schritt-Beschreibungen ändern
-- Relationen und Attribute anpassen
-- Erklärungstexte hinzufügen
-
-**Beispiel für eine Relation:**
-```javascript
-{
-    name: "Lehrkraft",
-    attributes: [
-        { name: "LehrkraftID", isPrimary: true },
-        { name: "Name" },
-        { name: "Vorname" }
-    ],
-    explanation: "aus Entität 'Lehrkraft'"
-}
-```
-
-## Unterstützung
-Bei Fragen oder Problemen kontaktieren Sie bitte Ihren Moodle-Administrator.
-
-## Lizenz
-Diese Lerneinheit wurde für Bildungszwecke erstellt und kann frei in Bildungseinrichtungen verwendet werden.
+### Transformation zum logischen Modell
+1. Öffnen Sie [logisches_modell.html](logisches_modell.html) im Browser
+2. Betrachten Sie das angezeigte ER-Diagramm
+3. Klicken Sie auf "Start", um den Transformationsprozess zu beginnen
+4. Folgen Sie der schrittweisen Umwandlung in relationale Tabellen
+5. Beobachten Sie sowohl die grafische als auch die Text-Notation
