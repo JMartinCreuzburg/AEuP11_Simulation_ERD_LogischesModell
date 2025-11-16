@@ -1,0 +1,645 @@
+/* ====================================
+   Logisches Modell - Styles
+   ==================================== */
+
+/* Allgemeine Styles */
+body {
+    background-color: #f5f7fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #2c3e50;
+    padding: 15px 0;
+}
+
+.container-fluid {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 2px solid #e9ecef;
+    padding: 1rem 1.25rem;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.card-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+/* Schrittanleitung */
+.step-instruction {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #495057;
+}
+
+.step-instruction p {
+    margin-bottom: 0.5rem;
+}
+
+.step-instruction h5 {
+    color: #007bff;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+/* Schritt-Indikator */
+.step-indicator {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Steuerung */
+.controls {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.btn {
+    padding: 10px 24px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #545b62;
+    border-color: #545b62;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+}
+
+.btn-outline-secondary {
+    color: #6c757d;
+    border-color: #6c757d;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Progress Bar */
+.progress {
+    height: 8px;
+    border-radius: 4px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    background-color: #007bff;
+    transition: width 0.5s ease;
+    border-radius: 4px;
+}
+
+/* ER-Diagramm Container */
+.er-diagram-container {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    min-height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#erDiagramSvg {
+    max-width: 100%;
+}
+
+/* SVG Styles für ER-Diagramm */
+.er-entity {
+    fill: #ffffff;
+    stroke: #28a745;
+    stroke-width: 2;
+    transition: all 0.3s ease;
+}
+
+.er-entity.highlight {
+    fill: #d4edda;
+    stroke: #28a745;
+    stroke-width: 3;
+}
+
+.er-entity-text {
+    fill: #2c3e50;
+    font-size: 14px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+.er-relation {
+    fill: #ffffff;
+    stroke: #007bff;
+    stroke-width: 2;
+}
+
+.er-relation-text {
+    fill: #2c3e50;
+    font-size: 12px;
+    font-weight: 500;
+    text-anchor: middle;
+}
+
+.er-line {
+    stroke: #6c757d;
+    stroke-width: 2;
+    fill: none;
+}
+
+.er-cardinality {
+    fill: #dc3545;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.er-attribute {
+    fill: #ffc107;
+    stroke: #ff9800;
+    stroke-width: 1.5;
+}
+
+.er-attribute-text {
+    fill: #2c3e50;
+    font-size: 11px;
+    font-weight: 500;
+    text-anchor: middle;
+}
+
+/* Wrapper für Tabellen und SVG-Linien */
+.tables-wrapper {
+    position: relative;
+    min-height: 400px;
+    width: 960px;
+    max-width: 100%;
+    margin: 0 auto;
+    transform-origin: top center;
+    transition: transform 0.3s ease;
+}
+
+/* SVG für Verbindungslinien */
+.relationship-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Tabellen Container (Grafische Darstellung) */
+.tables-container {
+    position: relative;
+    min-height: 450px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    padding: 2rem 1.5rem;
+    z-index: 1;
+}
+
+/* Einzelne Tabelle */
+.table-schema {
+    background-color: #ffffff;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: absolute !important;
+    width: 200px;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Positionierung der Haupttabellen mit festen Abständen */
+.table-schema:nth-child(1) {
+    /* Lehrkraft - ganz links */
+    left: 20px !important;
+    top: 10rem !important;
+}
+
+.table-schema:nth-child(2) {
+    /* Klasse - mit 30px Abstand zu unterrichtet */
+    left: 480px !important;
+    top: 10rem !important;
+}
+
+.table-schema:nth-child(3) {
+    /* Schueler - mit 60px Abstand zu Klasse */
+    left: 740px !important;
+    top: 10rem !important;
+}
+
+/* Zusätzliche Tabelle (unterrichtet) zwischen Lehrkraft und Klasse */
+.table-schema:nth-child(4) {
+    /* 30px Abstand zu Lehrkraft */
+    left: 250px !important;
+    top: 2rem !important;
+}
+
+.table-schema.new {
+    animation: highlightNew 1s ease-out;
+}
+
+/* Tabellenname */
+.table-name {
+    background-color: #007bff;
+    color: white;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-align: center;
+    border-bottom: 2px solid #0056b3;
+}
+
+/* Attribute Liste */
+.table-attributes {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.table-attribute {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.table-attribute:last-child {
+    border-bottom: none;
+}
+
+.table-attribute.primary {
+    background-color: #d4edda;
+    font-weight: 700;
+}
+
+.table-attribute.foreign {
+    background-color: #fff3cd;
+}
+
+.table-attribute .key-icon {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.table-attribute .key-icon.pk {
+    color: #28a745;
+}
+
+.table-attribute .key-icon.fk {
+    color: #ffc107;
+}
+
+/* Relationen Container (Text-Notation) */
+.relations-container-compact {
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    padding: 1rem;
+}
+
+.relation-item {
+    background-color: #ffffff;
+    border: 1px solid #007bff;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    animation: slideIn 0.5s ease-out;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.relation-item:last-child {
+    margin-bottom: 0;
+}
+
+.relation-name {
+    font-weight: 700;
+    color: #007bff;
+    font-size: 0.95rem;
+}
+
+.relation-attributes {
+    color: #2c3e50;
+}
+
+/* Primärschlüssel (unterstrichen) */
+.primary-key {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    font-weight: 700;
+    color: #28a745;
+}
+
+/* Fremdschlüssel (mit Pfeil) */
+.foreign-key {
+    font-weight: 600;
+    color: #ff8c00;
+}
+
+/* Primärschlüssel UND Fremdschlüssel (unterstrichen + orange) */
+.primary-key.foreign-key {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    font-weight: 700;
+    color: #ff8c00;
+}
+
+/* Attribut-Gruppen */
+.attribute-group {
+    display: inline;
+}
+
+/* Notation Legende */
+.notation-examples {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.notation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+}
+
+.notation-item strong {
+    color: #007bff;
+}
+
+.notation-item .text-muted {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9rem;
+}
+
+/* Animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Highlight-Effekt für neue Relationen */
+.relation-item.new {
+    animation: highlightNew 1s ease-out;
+}
+
+@keyframes highlightNew {
+    0% {
+        background-color: #fff3cd;
+        border-color: #ffc107;
+    }
+    100% {
+        background-color: #ffffff;
+        border-color: #007bff;
+    }
+}
+
+/* Erklärungstext in Relationen */
+.relation-explanation {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-style: italic;
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
+    border-top: 1px dashed #dee2e6;
+}
+
+/* Responsive Design */
+/* Skalierung für kleinere Bildschirme - gesamte Ansicht wird verkleinert */
+@media (max-width: 960px) {
+    .tables-wrapper {
+        transform: scale(0.95);
+    }
+}
+
+@media (max-width: 912px) {
+    .tables-wrapper {
+        transform: scale(0.9);
+    }
+}
+
+@media (max-width: 864px) {
+    .tables-wrapper {
+        transform: scale(0.85);
+    }
+}
+
+@media (max-width: 816px) {
+    .tables-wrapper {
+        transform: scale(0.8);
+    }
+}
+
+@media (max-width: 768px) {
+    .tables-wrapper {
+        transform: scale(0.75);
+    }
+}
+
+@media (max-width: 720px) {
+    .tables-wrapper {
+        transform: scale(0.7);
+    }
+}
+
+@media (max-width: 672px) {
+    .tables-wrapper {
+        transform: scale(0.65);
+    }
+}
+
+@media (max-width: 624px) {
+    .tables-wrapper {
+        transform: scale(0.6);
+    }
+}
+
+@media (max-width: 576px) {
+    .tables-wrapper {
+        transform: scale(0.55);
+    }
+}
+
+@media (max-width: 528px) {
+    .tables-wrapper {
+        transform: scale(0.5);
+    }
+}
+
+@media (max-width: 991px) {
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .step-indicator {
+        align-self: center;
+    }
+
+    .controls {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        flex: 1 1 auto;
+        min-width: 120px;
+    }
+
+    .notation-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .card-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .card-header h3 {
+        font-size: 1.05rem;
+    }
+
+    .step-instruction {
+        font-size: 1rem;
+    }
+
+    .relation-item {
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .relation-name {
+        font-size: 1.1rem;
+    }
+
+    .er-diagram-container {
+        min-height: 350px;
+    }
+}
+
+/* Druckoptimierung */
+@media print {
+    body {
+        background-color: white;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #dee2e6;
+        page-break-inside: avoid;
+    }
+
+    .controls,
+    .progress {
+        display: none;
+    }
+
+    .relation-item {
+        page-break-inside: avoid;
+    }
+}

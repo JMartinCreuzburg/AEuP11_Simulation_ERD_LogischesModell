@@ -4,7 +4,7 @@
 
 // Globale Variablen
 let currentStep = 0;
-const totalSteps = 4;
+const totalSteps = 6;
 
 // Schritt-Definitionen
 const steps = [
@@ -16,7 +16,9 @@ const steps = [
         highlightCardinalities: false,
         drawEntities: true,
         drawRelations: false,
-        drawCardinalities: false
+        drawCardinalities: false,
+        drawEntityAttributes: false,
+        drawRelationAttributes: false
     },
     {
         title: "Schritt 2: Beziehungen identifizieren",
@@ -26,7 +28,9 @@ const steps = [
         highlightCardinalities: false,
         drawEntities: true,
         drawRelations: true,
-        drawCardinalities: false
+        drawCardinalities: false,
+        drawEntityAttributes: false,
+        drawRelationAttributes: false
     },
     {
         title: "Schritt 3: Kardinalitäten aus dem Text ermitteln",
@@ -37,7 +41,9 @@ const steps = [
         drawEntities: true,
         drawRelations: true,
         drawCardinalities: true,
-        partialCardinalities: true
+        partialCardinalities: true,
+        drawEntityAttributes: false,
+        drawRelationAttributes: false
     },
     {
         title: "Schritt 4: Sinnvolle Kardinalitäten vergeben",
@@ -48,7 +54,35 @@ const steps = [
         drawEntities: true,
         drawRelations: true,
         drawCardinalities: true,
-        partialCardinalities: false
+        partialCardinalities: false,
+        drawEntityAttributes: false,
+        drawRelationAttributes: false
+    },
+    {
+        title: "Schritt 5: Attribute zu Entitäten hinzufügen",
+        instruction: "Im Text sind keine direkten Attribute herauslesbar. Das ER-Diagramm kann allerdings auch Attribute erhalten. Zum Beispiel Vorname und Nachname bei Lehrkraft, eine Bezeichnung bei der Klasse und Vor- und Nachname bei Schüler*in.",
+        highlightEntities: true,
+        highlightRelations: true,
+        highlightCardinalities: true,
+        drawEntities: true,
+        drawRelations: true,
+        drawCardinalities: true,
+        partialCardinalities: false,
+        drawEntityAttributes: true,
+        drawRelationAttributes: false
+    },
+    {
+        title: "Schritt 6: Attribute zu Beziehungen hinzufügen",
+        instruction: "Bei n:m Beziehungen können sogar Beziehungen Attribute haben. So zum Beispiel das Attribut 'Fach' bei der Beziehung 'unterrichtet'.",
+        highlightEntities: true,
+        highlightRelations: true,
+        highlightCardinalities: true,
+        drawEntities: true,
+        drawRelations: true,
+        drawCardinalities: true,
+        partialCardinalities: false,
+        drawEntityAttributes: true,
+        drawRelationAttributes: true
     }
 ];
 
@@ -59,6 +93,25 @@ const entities = [
     { id: 'lehrkraft', name: 'Lehrkraft', x: 150, y: 200 },
     { id: 'klasse', name: 'Klasse', x: 400, y: 200 },
     { id: 'schueler', name: 'Schüler*in', x: 650, y: 200 }
+];
+
+// Attribut-Definitionen für Entitäten
+// Attribute werden als Ovale dargestellt und mit der Entität verbunden
+const entityAttributes = [
+    // Lehrkraft Attribute (links außen mit größerem Abstand)
+    { entityId: 'lehrkraft', name: 'Vorname', x: 15, y: 145, connectToCorner: 'top-left' },
+    { entityId: 'lehrkraft', name: 'Nachname', x: 15, y: 255, connectToCorner: 'bottom-left' },
+    // Klasse Attribute (weiter oben mit größerem Abstand)
+    { entityId: 'klasse', name: 'Bezeichnung', x: 400, y: 50 },
+    // Schüler Attribute (rechts außen mit größerem Abstand)
+    { entityId: 'schueler', name: 'Vorname', x: 785, y: 145, connectToCorner: 'top-right' },
+    { entityId: 'schueler', name: 'Nachname', x: 785, y: 255, connectToCorner: 'bottom-right' }
+];
+
+// Attribut-Definitionen für Beziehungen
+// n:m Beziehungen können Attribute haben
+const relationAttributes = [
+    { relationId: 'unterrichtet', name: 'Fach', x: 275, y: 10, connectToCorner: true }
 ];
 
 const relations = [
@@ -236,24 +289,38 @@ function drawDiagram() {
         clearDiagram();
         return;
     }
-    
+
     const step = steps[currentStep - 1];
     const svg = document.getElementById('diagramSvg');
-    
+
     // SVG leeren
     svg.innerHTML = '';
-    
+
     // Entitäten zeichnen
     if (step.drawEntities) {
         entities.forEach(entity => {
             drawEntity(svg, entity);
         });
     }
-    
+
     // Beziehungen zeichnen
     if (step.drawRelations) {
         relations.forEach(relation => {
             drawRelation(svg, relation, step.drawCardinalities, step.partialCardinalities);
+        });
+    }
+
+    // Entitäts-Attribute zeichnen
+    if (step.drawEntityAttributes) {
+        entityAttributes.forEach(attribute => {
+            drawEntityAttribute(svg, attribute);
+        });
+    }
+
+    // Beziehungs-Attribute zeichnen
+    if (step.drawRelationAttributes) {
+        relationAttributes.forEach(attribute => {
+            drawRelationAttribute(svg, attribute);
         });
     }
 }
@@ -299,6 +366,79 @@ function getEntityEdgePoint(entity, targetY) {
     else {
         return { x: entity.x, y: entity.y - rectHeight / 2 };
     }
+}
+
+// Hilfsfunktion: Gibt die Koordinaten einer bestimmten Ecke eines Rechtecks zurück
+function getRectangleCorner(rectX, rectY, rectWidth, rectHeight, corner) {
+    const halfWidth = rectWidth / 2;
+    const halfHeight = rectHeight / 2;
+
+    switch (corner) {
+        case 'top-left':
+            return { x: rectX - halfWidth, y: rectY - halfHeight };
+        case 'top-right':
+            return { x: rectX + halfWidth, y: rectY - halfHeight };
+        case 'bottom-left':
+            return { x: rectX - halfWidth, y: rectY + halfHeight };
+        case 'bottom-right':
+            return { x: rectX + halfWidth, y: rectY + halfHeight };
+        default:
+            return { x: rectX, y: rectY };
+    }
+}
+
+// Hilfsfunktion: Berechnet den Schnittpunkt einer Linie mit einem Rechteck
+function getRectangleIntersection(rectX, rectY, rectWidth, rectHeight, fromX, fromY) {
+    const dx = rectX - fromX;
+    const dy = rectY - fromY;
+
+    // Berechne den Winkel der Linie
+    const angle = Math.atan2(dy, dx);
+
+    // Halbierte Dimensionen
+    const halfWidth = rectWidth / 2;
+    const halfHeight = rectHeight / 2;
+
+    // Berechne Schnittpunkt basierend auf dem Winkel
+    const absTanAngle = Math.abs(Math.tan(angle));
+
+    if (absTanAngle <= halfHeight / halfWidth) {
+        // Schneidet linke oder rechte Seite
+        const x = rectX + (dx > 0 ? -halfWidth : halfWidth);
+        const y = rectY - (x - rectX) * Math.tan(angle);
+        return { x, y };
+    } else {
+        // Schneidet obere oder untere Seite
+        const y = rectY + (dy > 0 ? -halfHeight : halfHeight);
+        const x = rectX - (y - rectY) / Math.tan(angle);
+        return { x, y };
+    }
+}
+
+// Hilfsfunktion: Berechnet den Schnittpunkt einer Linie mit einer Raute
+function getDiamondIntersection(diamondX, diamondY, diamondSize, fromX, fromY) {
+    const dx = fromX - diamondX;
+    const dy = fromY - diamondY;
+
+    // Normalisiere die Richtung
+    const length = Math.sqrt(dx * dx + dy * dy);
+    if (length === 0) return { x: diamondX, y: diamondY };
+
+    const normalizedDx = dx / length;
+    const normalizedDy = dy / length;
+
+    // Berechne Schnittpunkt mit der Raute
+    // Eine Raute hat 4 Seiten, wir müssen prüfen welche Seite geschnitten wird
+    const absDx = Math.abs(normalizedDx);
+    const absDy = Math.abs(normalizedDy);
+
+    // Skalierungsfaktor basierend auf der Richtung
+    const scale = diamondSize / (absDx + absDy);
+
+    return {
+        x: diamondX + normalizedDx * scale,
+        y: diamondY + normalizedDy * scale
+    };
 }
 
 function drawRelation(svg, relation, drawCardinalities, partialCardinalities) {
@@ -409,6 +549,145 @@ function addCardinality(group, cardinality) {
     text.setAttribute('class', 'er-cardinality');
     text.textContent = cardinality.text;
     group.appendChild(text);
+}
+
+// Attribut für Entität zeichnen
+function drawEntityAttribute(svg, attribute) {
+    const entity = entities.find(e => e.id === attribute.entityId);
+    if (!entity) return;
+
+    const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    group.classList.add('fade-in');
+
+    const rectWidth = 160;
+    const rectHeight = 60;
+    let entityEdgePoint;
+
+    // Wenn connectToCorner gesetzt ist, verbinde mit der spezifischen Ecke
+    if (attribute.connectToCorner) {
+        entityEdgePoint = getRectangleCorner(
+            entity.x,
+            entity.y,
+            rectWidth,
+            rectHeight,
+            attribute.connectToCorner
+        );
+    } else {
+        // Berechne Schnittpunkt am Rand der Entität
+        entityEdgePoint = getRectangleIntersection(
+            entity.x,
+            entity.y,
+            rectWidth,
+            rectHeight,
+            attribute.x,
+            attribute.y
+        );
+    }
+
+    // Linie von Attribut zur Entität (endet am Rand oder Ecke)
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', attribute.x);
+    line.setAttribute('y1', attribute.y);
+    line.setAttribute('x2', entityEdgePoint.x);
+    line.setAttribute('y2', entityEdgePoint.y);
+    line.setAttribute('class', 'er-line');
+
+    // Oval für Attribut
+    const ellipse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    ellipse.setAttribute('cx', attribute.x);
+    ellipse.setAttribute('cy', attribute.y);
+    ellipse.setAttribute('rx', 50);
+    ellipse.setAttribute('ry', 20);
+    ellipse.setAttribute('class', 'er-attribute');
+
+    // Text für Attribut
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('x', attribute.x);
+    text.setAttribute('y', attribute.y + 5);
+    text.setAttribute('class', 'er-attribute-text');
+    text.textContent = attribute.name;
+
+    group.appendChild(line);
+    group.appendChild(ellipse);
+    group.appendChild(text);
+    svg.appendChild(group);
+}
+
+// Attribut für Beziehung zeichnen
+function drawRelationAttribute(svg, attribute) {
+    const relation = relations.find(r => r.id === attribute.relationId);
+    if (!relation) return;
+
+    const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    group.classList.add('fade-in');
+
+    const diamondSize = 50;
+    let relationEdgePoint;
+
+    // Wenn connectToCorner true ist, verbinde direkt mit der Ecke
+    if (attribute.connectToCorner) {
+        // Bestimme welche Ecke basierend auf der Position des Attributs
+        const dx = attribute.x - relation.x;
+        const dy = attribute.y - relation.y;
+
+        // Prüfe welche Ecke am nächsten ist
+        if (Math.abs(dy) > Math.abs(dx)) {
+            // Oben oder unten
+            if (dy < 0) {
+                // Obere Ecke
+                relationEdgePoint = { x: relation.x, y: relation.y - diamondSize };
+            } else {
+                // Untere Ecke
+                relationEdgePoint = { x: relation.x, y: relation.y + diamondSize };
+            }
+        } else {
+            // Links oder rechts
+            if (dx < 0) {
+                // Linke Ecke
+                relationEdgePoint = { x: relation.x - diamondSize, y: relation.y };
+            } else {
+                // Rechte Ecke
+                relationEdgePoint = { x: relation.x + diamondSize, y: relation.y };
+            }
+        }
+    } else {
+        // Berechne Schnittpunkt am Rand der Raute
+        relationEdgePoint = getDiamondIntersection(
+            relation.x,
+            relation.y,
+            diamondSize,
+            attribute.x,
+            attribute.y
+        );
+    }
+
+    // Linie von Attribut zur Beziehung (endet am Rand oder Ecke)
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', attribute.x);
+    line.setAttribute('y1', attribute.y);
+    line.setAttribute('x2', relationEdgePoint.x);
+    line.setAttribute('y2', relationEdgePoint.y);
+    line.setAttribute('class', 'er-line');
+
+    // Oval für Attribut
+    const ellipse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    ellipse.setAttribute('cx', attribute.x);
+    ellipse.setAttribute('cy', attribute.y);
+    ellipse.setAttribute('rx', 40);
+    ellipse.setAttribute('ry', 18);
+    ellipse.setAttribute('class', 'er-attribute');
+
+    // Text für Attribut
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('x', attribute.x);
+    text.setAttribute('y', attribute.y + 5);
+    text.setAttribute('class', 'er-attribute-text');
+    text.textContent = attribute.name;
+
+    group.appendChild(line);
+    group.appendChild(ellipse);
+    group.appendChild(text);
+    svg.appendChild(group);
 }
 
 // Initialer Zustand
