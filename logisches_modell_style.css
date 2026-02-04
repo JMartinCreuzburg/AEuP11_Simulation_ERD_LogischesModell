@@ -58,6 +58,7 @@ h1 {
 .content-row {
     flex: 1;
     min-height: 0;
+    overflow: hidden;
 }
 
 .content-row .card {
@@ -65,12 +66,13 @@ h1 {
     display: flex;
     flex-direction: column;
     margin-bottom: 0;
+    overflow: hidden;
 }
 
 .content-row .card-body {
     flex: 1;
     min-height: 0;
-    overflow: auto;
+    overflow: hidden;
     padding: 0.75rem;
 }
 
@@ -215,14 +217,17 @@ h1 {
     border: 1px solid #e9ecef;
     border-radius: 6px;
     height: 100%;
-    min-height: 200px;
+    min-height: 180px;
+    max-height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
 #erDiagramSvg {
     max-width: 100%;
+    max-height: 100%;
 }
 
 /* SVG Styles für ER-Diagramm */
@@ -267,7 +272,7 @@ h1 {
 
 .er-cardinality {
     fill: #dc3545;
-    font-size: 13px;
+    font-size: 18px;
     font-weight: 700;
 }
 
@@ -289,7 +294,7 @@ h1 {
     position: relative;
     min-height: 220px;
     height: 100%;
-    width: 960px;
+    width: 100%;
     max-width: 100%;
     margin: 0 auto;
     transform-origin: top center;
@@ -334,26 +339,26 @@ h1 {
 /* Positionierung der Haupttabellen mit festen Abständen */
 .table-schema:nth-child(1) {
     /* Lehrkraft - ganz links */
-    left: 20px !important;
+    left: 2% !important;
     top: 6rem !important;
 }
 
 .table-schema:nth-child(2) {
-    /* Klasse - mit 30px Abstand zu unterrichtet */
-    left: 480px !important;
+    /* Klasse - Mitte-rechts */
+    left: 48% !important;
     top: 6rem !important;
 }
 
 .table-schema:nth-child(3) {
-    /* Schueler - mit 60px Abstand zu Klasse */
-    left: 740px !important;
+    /* Schueler - rechts */
+    left: 74% !important;
     top: 6rem !important;
 }
 
 /* Zusätzliche Tabelle (unterrichtet) zwischen Lehrkraft und Klasse */
 .table-schema:nth-child(4) {
-    /* 30px Abstand zu Lehrkraft */
-    left: 250px !important;
+    /* Zwischen Lehrkraft und Klasse */
+    left: 25% !important;
     top: 1rem !important;
 }
 

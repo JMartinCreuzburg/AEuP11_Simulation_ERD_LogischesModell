@@ -279,7 +279,7 @@ const relations = [
         cardinalityFromPos: { x: 100, y: 75 },
         cardinalityToPos: { x: 260, y: 75 },
         attributes: [
-            { name: 'Fach', angle: 270 }  // Attribut unten an der Raute
+            { name: 'Fach', angle: 220, distance: 65 }  // Attribut oben an der Raute
         ]
     },
     {
@@ -455,26 +455,26 @@ function drawEntity(svg, entity, step) {
     // Attribute zeichnen (immer anzeigen)
     if (entity.attributes) {
         entity.attributes.forEach((attr) => {
-            drawAttributeAtAngle(group, entity.x, entity.y, attr.name, attr.angle);
+            drawAttributeAtAngle(group, entity.x, entity.y, attr.name, attr.angle, attr.distance);
         });
     }
 
     svg.appendChild(group);
 }
 
-function drawAttributeAtAngle(group, entityX, entityY, attrName, angleDegrees) {
+function drawAttributeAtAngle(group, entityX, entityY, attrName, angleDegrees, customDistance) {
     // Winkel in Radians umrechnen
     const angleRadians = (angleDegrees * Math.PI) / 180;
 
-    // Abstand vom Zentrum der Entität
-    const distance = 80;
+    // Abstand vom Zentrum der Entität (Standard: 80, oder benutzerdefiniert)
+    const distance = customDistance || 80;
 
     // Position des Attributs
     const attrX = entityX + distance * Math.cos(angleRadians);
     const attrY = entityY + distance * Math.sin(angleRadians);
 
     // Verbindungspunkt am Rand der Entität (näher am Zentrum)
-    const connectionDistance = 40;
+    const connectionDistance = Math.min(40, distance * 0.5);
     const connectionX = entityX + connectionDistance * Math.cos(angleRadians);
     const connectionY = entityY + connectionDistance * Math.sin(angleRadians);
 
@@ -617,7 +617,7 @@ function drawRelation(svg, relation, step) {
     // Attribute an Beziehung zeichnen (falls vorhanden)
     if (relation.attributes) {
         relation.attributes.forEach((attr) => {
-            drawAttributeAtAngle(group, relation.x, relation.y, attr.name, attr.angle);
+            drawAttributeAtAngle(group, relation.x, relation.y, attr.name, attr.angle, attr.distance);
         });
     }
 
@@ -948,7 +948,7 @@ function drawRelationshipLines() {
                             pkCardText.setAttribute('x', pkLabelX);
                             pkCardText.setAttribute('y', pkLabelY);
                             pkCardText.setAttribute('fill', '#ff8c00');
-                            pkCardText.setAttribute('font-size', '13px');
+                            pkCardText.setAttribute('font-size', '24px');
                             pkCardText.setAttribute('font-weight', 'bold');
                             pkCardText.setAttribute('text-anchor', 'middle');
                             pkCardText.textContent = cardinalityInfo.pkCard;
@@ -960,7 +960,7 @@ function drawRelationshipLines() {
                             fkCardText.setAttribute('x', fkLabelX);
                             fkCardText.setAttribute('y', fkLabelY);
                             fkCardText.setAttribute('fill', '#ff8c00');
-                            fkCardText.setAttribute('font-size', '13px');
+                            fkCardText.setAttribute('font-size', '24px');
                             fkCardText.setAttribute('font-weight', 'bold');
                             fkCardText.setAttribute('text-anchor', 'middle');
                             fkCardText.textContent = cardinalityInfo.fkCard;
