@@ -3,11 +3,24 @@
    ==================================== */
 
 /* Allgemeine Styles */
+html {
+    height: 100%;
+}
+
 body {
     background-color: #f5f7fa;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: #2c3e50;
-    padding: 15px 0;
+    padding: 10px 0;
+    min-height: 100%;
+}
+
+/* Main content area - fits in viewport */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 20px);
+    overflow: hidden;
 }
 
 .container-fluid {
@@ -15,11 +28,50 @@ body {
     margin: 0 auto;
 }
 
+.container-fluid.main-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
 h1 {
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: #2c3e50;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Compact header */
+.header-compact {
+    flex-shrink: 0;
+}
+
+.header-compact h1 {
+    margin-bottom: 0;
+}
+
+.header-compact p {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+}
+
+/* Flex rows for main content */
+.content-row {
+    flex: 1;
+    min-height: 0;
+}
+
+.content-row .card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
+.content-row .card-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 0.75rem;
 }
 
 /* Card Styles */
@@ -27,55 +79,56 @@ h1 {
     border: none;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .card-header {
     background-color: #ffffff;
     border-bottom: 2px solid #e9ecef;
-    padding: 1rem 1.25rem;
+    padding: 0.5rem 1rem;
 }
 
 .card-header h2 {
     margin: 0;
-    font-size: 1.4rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: #2c3e50;
 }
 
 .card-header h3 {
     margin: 0;
-    font-size: 1.2rem;
+    font-size: 1rem;
     font-weight: 600;
     color: #2c3e50;
 }
 
 .card-header h4 {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     font-weight: 600;
     color: #2c3e50;
 }
 
 .card-body {
-    padding: 1.25rem;
+    padding: 0.75rem;
 }
 
 /* Schrittanleitung */
 .step-instruction {
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 0.95rem;
+    line-height: 1.5;
     color: #495057;
 }
 
 .step-instruction p {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
 }
 
 .step-instruction h5 {
     color: #007bff;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
     font-weight: 600;
+    font-size: 1rem;
 }
 
 /* Schritt-Indikator */
@@ -97,7 +150,7 @@ h1 {
 }
 
 .btn {
-    padding: 10px 24px;
+    padding: 6px 16px;
     font-weight: 600;
     border-radius: 6px;
     transition: all 0.3s ease;
@@ -161,7 +214,8 @@ h1 {
     background-color: #ffffff;
     border: 1px solid #e9ecef;
     border-radius: 6px;
-    min-height: 450px;
+    height: 100%;
+    min-height: 200px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -233,7 +287,8 @@ h1 {
 /* Wrapper für Tabellen und SVG-Linien */
 .tables-wrapper {
     position: relative;
-    min-height: 400px;
+    min-height: 220px;
+    height: 100%;
     width: 960px;
     max-width: 100%;
     margin: 0 auto;
@@ -255,10 +310,11 @@ h1 {
 /* Tabellen Container (Grafische Darstellung) */
 .tables-container {
     position: relative;
-    min-height: 450px;
+    min-height: 220px;
+    height: 100%;
     background-color: #f8f9fa;
     border-radius: 6px;
-    padding: 2rem 1.5rem;
+    padding: 1rem 1rem;
     z-index: 1;
 }
 
@@ -279,26 +335,26 @@ h1 {
 .table-schema:nth-child(1) {
     /* Lehrkraft - ganz links */
     left: 20px !important;
-    top: 10rem !important;
+    top: 6rem !important;
 }
 
 .table-schema:nth-child(2) {
     /* Klasse - mit 30px Abstand zu unterrichtet */
     left: 480px !important;
-    top: 10rem !important;
+    top: 6rem !important;
 }
 
 .table-schema:nth-child(3) {
     /* Schueler - mit 60px Abstand zu Klasse */
     left: 740px !important;
-    top: 10rem !important;
+    top: 6rem !important;
 }
 
 /* Zusätzliche Tabelle (unterrichtet) zwischen Lehrkraft und Klasse */
 .table-schema:nth-child(4) {
     /* 30px Abstand zu Lehrkraft */
     left: 250px !important;
-    top: 2rem !important;
+    top: 1rem !important;
 }
 
 .table-schema.new {

@@ -10,14 +10,14 @@ const totalSteps = 6;
 const steps = [
     {
         title: "Ausgangssituation",
-        instruction: "<h5>Schritt 0: Ausgangssituation - ER-Diagramm</h5><p>Das ER-Diagramm zeigt die Entitäten <strong>Lehrkraft</strong>, <strong>Klasse</strong> und <strong>Schüler</strong> mit ihren Beziehungen, Attributen und Kardinalitäten.</p><p>Aus Vereinfachungsgründen wurde das Schuljahr weggelassen und es existierte keine Historie. Ansonsten wären die Kardinalitäten anders zu bilden.</p><p>Im Folgenden wird dieses ER-Diagramm schrittweise in ein logisches Modell (Relationen) überführt.</p>",
+        instruction: "<h3>Schritt 0: Ausgangssituation - ER-Diagramm</h3><p>Das ER-Diagramm zeigt die Entitäten <strong>Lehrkraft</strong>, <strong>Klasse</strong> und <strong>Schüler</strong> mit ihren Beziehungen, Attributen und Kardinalitäten.</p><p>Aus Vereinfachungsgründen wurde das Schuljahr weggelassen und es existierte keine Historie. Ansonsten wären die Kardinalitäten anders zu bilden.</p><p>Im Folgenden wird dieses ER-Diagramm schrittweise in ein logisches Modell (Relationen) überführt.</p>",
         highlightEntities: [],
         highlightRelations: [],
         relations: []
     },
     {
         title: "Schritt 1: Entitätsmengen zu Relationen mit Attributen",
-        instruction: "<h5>Schritt 1: Entitätsmengen werden zu Relationen mit Attributen</h5><p>Jede Entitätsmenge wird zu einer Relation (mathematische Darstellung einer Tabelle) mit ihren Attributen.</p><p><strong>Regeln:</strong></p><ul><li>Jede Entitätsmenge → eine Relation mit gleichem Namen</li><li>Die Attribute der Entitätsmenge werden als Spalten übernommen</li></ul>",
+        instruction: "<h3>Schritt 1: Entitätsmengen werden zu Relationen mit Attributen</h3><p>Jede Entitätsmenge wird zu einer Relation (mathematische Darstellung einer Tabelle) mit ihren Attributen.</p><p><strong>Regeln:</strong></p><ul><li>Jede Entitätsmenge → eine Relation mit gleichem Namen</li><li>Die Attribute der Entitätsmenge werden als Spalten übernommen</li></ul>",
         highlightEntities: ['lehrkraft', 'klasse', 'schueler'],
         highlightRelations: [],
         relations: [
@@ -45,7 +45,7 @@ const steps = [
     },
     {
         title: "Schritt 2: Primärschlüssel festlegen",
-        instruction: "<h5>Schritt 2: Primärschlüssel festlegen</h5><p>Jede Relation benötigt einen <strong>Primärschlüssel</strong> zur eindeutigen Identifikation der Datensätze.</p><p><strong>Notation:</strong> Primärschlüssel werden <u>unterstrichen</u> dargestellt.</p>Der Primärschlüssel wird entweder aus den vorhandenen Attributen ausgewählt oder als künstlicher Schlüssel hinzugefügt.</p><p><strong>Angewendet:</strong></p><ul><li>Lehrkraft → LehrkraftID (künstlich)</li><li>Klasse → KlasseID (künstlich)</li><li>Schüler → SchuelerID (künstlich)</li></ul>",
+        instruction: "<h3>Schritt 2: Primärschlüssel festlegen</h3><p>Jede Relation benötigt einen <strong>Primärschlüssel</strong> zur eindeutigen Identifikation der Datensätze.</p><p><strong>Notation:</strong> Primärschlüssel werden <u>unterstrichen</u> dargestellt.</p>Der Primärschlüssel wird entweder aus den vorhandenen Attributen ausgewählt oder als künstlicher Schlüssel hinzugefügt.</p><p><strong>Angewendet:</strong></p><ul><li>Lehrkraft → LehrkraftID (künstlich)</li><li>Klasse → KlasseID (künstlich)</li><li>Schüler → SchuelerID (künstlich)</li></ul>",
         highlightEntities: ['lehrkraft', 'klasse', 'schueler'],
         highlightRelations: [],
         relations: [
@@ -76,7 +76,7 @@ const steps = [
     },
     {
         title: "Schritt 3: 1:n Beziehungen",
-        instruction: "<h5>Schritt 3: 1:n Beziehungen als Fremdschlüssel</h5><p><strong>Regel:</strong> Bei 1:n Beziehungen wird der Primärschlüssel der 1-Seite als Fremdschlüssel auf der n-Seite (viele-Seite) eingefügt.</p><p><strong>Merksatz:</strong> 'Der 1er ist fremd in der n'</p><p><strong>Notation:</strong> Verbindungslinien mit Kardinalitäten zeigen die Beziehung zwischen Fremdschlüssel und referenziertem Primärschlüssel. In der Relationenschreibweise werden Fremdschlüssel mit einem <strong>↑</strong> (Pfeil nach oben) markiert.</p><p><strong>Angewendet:</strong></p><ul><li>'leitet' (1:n) → ↑Klassenleitung in Klasse (n-Seite)</li><li>'besucht' (n:1) → ↑KlasseID in Schueler (n-Seite)</li></ul>",
+        instruction: "<h3>Schritt 3: 1:n Beziehungen als Fremdschlüssel</h3><p><strong>Regel:</strong> Bei 1:n Beziehungen wird der Primärschlüssel der 1-Seite als Fremdschlüssel auf der n-Seite (viele-Seite) eingefügt.</p><p><strong>Merksatz:</strong> 'Der 1er ist fremd in der n'</p><p><strong>Notation:</strong> Verbindungslinien mit Kardinalitäten zeigen die Beziehung zwischen Fremdschlüssel und referenziertem Primärschlüssel. In der Relationenschreibweise werden Fremdschlüssel mit einem <strong>↑</strong> (Pfeil nach oben) markiert.</p><p><strong>Angewendet:</strong></p><ul><li>'leitet' (1:n) → ↑Klassenleitung in Klasse (n-Seite)</li><li>'besucht' (n:1) → ↑KlasseID in Schueler (n-Seite)</li></ul>",
         highlightEntities: [],
         highlightRelations: ['klassenleitung', 'besucht'],
         relations: [
@@ -109,7 +109,7 @@ const steps = [
     },
     {
         title: "Schritt 4: 1:1 Beziehungen",
-        instruction: "<h5>Schritt 4: 1:1 Beziehungen als Fremdschlüssel</h5><p><strong>Regel:</strong> Bei 1:1 Beziehungen wird der Fremdschlüssel auf einer Seite eingefügt. Er wird in der Regel in der Relation aufgenommen in der weniger leere Zelleneinträge entstehen.</p><p><strong>Notation:</strong> Fremdschlüssel werden mit einem <strong>↑</strong> (Pfeil nach oben) markiert.</p><p><strong>Angewendet:</strong></p><ul><li>'ist Klassensprecher' (1:1) → ↑Klassensprecherin in Klasse</li></ul>",
+        instruction: "<h3>Schritt 4: 1:1 Beziehungen als Fremdschlüssel</h3><p><strong>Regel:</strong> Bei 1:1 Beziehungen wird der Fremdschlüssel auf einer Seite eingefügt. Er wird in der Regel in der Relation aufgenommen in der weniger leere Zelleneinträge entstehen.</p><p><strong>Notation:</strong> Fremdschlüssel werden mit einem <strong>↑</strong> (Pfeil nach oben) markiert.</p><p><strong>Angewendet:</strong></p><ul><li>'ist Klassensprecher' (1:1) → ↑Klassensprecherin in Klasse</li></ul>",
         highlightEntities: [],
         highlightRelations: ['klassensprecher'],
         relations: [
@@ -143,7 +143,7 @@ const steps = [
     },
     {
         title: "Schritt 5: n:m Beziehung",
-        instruction: "<h5>Schritt 5: n:m Beziehung als neue Relation</h5><p><strong>Regel:</strong> n:m Beziehungen werden durch eine neue Relation (Zwischentabelle) dargestellt.</p><p>Die Beziehung <strong>'unterrichtet'</strong> (n:n) zwischen Lehrkraft und Klasse wird zur neuen Relation <strong>unterrichtet</strong>.</p><p><strong>Primärschlüssel:</strong> Hier wird eine <strong>künstliche ID</strong> (UnterrichtID) als Primärschlüssel verwendet. Alternativ wäre auch ein <strong>zusammengesetzter Schlüssel</strong> aus LehrkraftID + KlasseID + Fach möglich.</p><p>Die Attribute der Beziehung (hier: Fach) werden ebenfalls in die neue Relation übernommen.</p>",
+        instruction: "<h3>Schritt 5: n:m Beziehung als neue Relation</h3><p><strong>Regel:</strong> n:m Beziehungen werden durch eine neue Relation (Zwischentabelle) dargestellt.</p><p>Die Beziehung <strong>'unterrichtet'</strong> (n:n) zwischen Lehrkraft und Klasse wird zur neuen Relation <strong>unterrichtet</strong>.</p><p><strong>Primärschlüssel:</strong> Hier wird eine <strong>künstliche ID</strong> (UnterrichtID) als Primärschlüssel verwendet. Alternativ wäre auch ein <strong>zusammengesetzter Schlüssel</strong> aus LehrkraftID + KlasseID + Fach möglich.</p><p>Die Attribute der Beziehung (hier: Fach) werden ebenfalls in die neue Relation übernommen.</p>",
         highlightEntities: [],
         highlightRelations: ['unterrichtet'],
         relations: [
@@ -187,7 +187,7 @@ const steps = [
     },
     {
         title: "Schritt 6: Vollständiges Modell",
-        instruction: "<h5>Schritt 6: Vollständiges logisches Modell</h5><p>Das logische Modell ist nun vollständig. Es enthält:</p><ul><li><strong>3 Basisrelationen</strong> aus den Entitäten</li><li><strong>1 Beziehungsrelation</strong> für die n:n Beziehung mit künstlicher ID</li><li><strong>Primärschlüssel</strong> (unterstrichen) in jeder Relation</li><li><strong>Fremdschlüssel</strong> (mit ↑) zur Darstellung der Beziehungen</li><li><strong>Verbindungslinien</strong> mit Kardinalitäten zeigen die Beziehungen zwischen den Relationen</li></ul><p>Dieses Modell kann nun in ein physisches Datenbankschema (SQL) überführt werden.</p>",
+        instruction: "<h3>Schritt 6: Vollständiges logisches Modell</h3><p>Das logische Modell ist nun vollständig. Es enthält:</p><ul><li><strong>3 Basisrelationen</strong> aus den Entitäten</li><li><strong>1 Beziehungsrelation</strong> für die n:n Beziehung mit künstlicher ID</li><li><strong>Primärschlüssel</strong> (unterstrichen) in jeder Relation</li><li><strong>Fremdschlüssel</strong> (mit ↑) zur Darstellung der Beziehungen</li><li><strong>Verbindungslinien</strong> mit Kardinalitäten zeigen die Beziehungen zwischen den Relationen</li></ul><p>Dieses Modell kann nun in ein physisches Datenbankschema (SQL) überführt werden.</p>",
         highlightEntities: [],
         highlightRelations: [],
         relations: [
@@ -231,13 +231,13 @@ const steps = [
 ];
 
 // ER-Diagramm Definitionen (vollständige Version)
-// Alle Entitäten auf gleicher horizontaler Linie (y=200)
+// Alle Entitäten auf gleicher horizontaler Linie (y=140 für kompakte Darstellung)
 const entities = [
     {
         id: 'lehrkraft',
         name: 'Lehrkraft',
         x: 100,
-        y: 200,
+        y: 140,
         attributes: [
             { name: 'Name', angle: 220 },
             { name: 'Vorname', angle: 135 }  // links unten
@@ -247,7 +247,7 @@ const entities = [
         id: 'klasse',
         name: 'Klasse',
         x: 275,
-        y: 200,
+        y: 140,
         attributes: [
             { name: 'Bezeichnung', angle: 145 }  // links oben
         ]
@@ -256,7 +256,7 @@ const entities = [
         id: 'schueler',
         name: 'Schüler',
         x: 450,
-        y: 200,
+        y: 140,
         attributes: [
             { name: 'Name', angle: 320 },
             { name: 'Vorname', angle: 45 }  // rechts oben
@@ -272,12 +272,12 @@ const relations = [
         from: 'lehrkraft',
         to: 'klasse',
         x: 187.5,  // Mittig zwischen Lehrkraft und Klasse
-        y: 100,    // Oben
+        y: 50,     // Oben (kompakt)
         toOffsetX: -15,  // Links versetzt bei Klasse
         cardinalityFrom: 'm',
         cardinalityTo: 'n',
-        cardinalityFromPos: { x: 100, y: 130 },
-        cardinalityToPos: { x: 260, y: 130 },
+        cardinalityFromPos: { x: 100, y: 75 },
+        cardinalityToPos: { x: 260, y: 75 },
         attributes: [
             { name: 'Fach', angle: 270 }  // Attribut unten an der Raute
         ]
@@ -288,12 +288,12 @@ const relations = [
         from: 'lehrkraft',
         to: 'klasse',
         x: 187.5,  // Mittig zwischen Lehrkraft und Klasse
-        y: 300,    // Unten
+        y: 230,    // Unten (kompakt)
         toOffsetX: -15,  // Links versetzt bei Klasse
         cardinalityFrom: '1',
         cardinalityTo: 'n',
-        cardinalityFromPos: { x: 100, y: 270 },
-        cardinalityToPos: { x: 260, y: 270 }
+        cardinalityFromPos: { x: 100, y: 205 },
+        cardinalityToPos: { x: 260, y: 205 }
     },
     {
         id: 'besucht',
@@ -301,12 +301,12 @@ const relations = [
         from: 'schueler',
         to: 'klasse',
         x: 362.5,  // Mittig zwischen Schüler und Klasse
-        y: 300,    // Unten
+        y: 230,    // Unten (kompakt)
         toOffsetX: 15,  // Rechts versetzt bei Klasse
         cardinalityFrom: 'n',
         cardinalityTo: '1',
-        cardinalityFromPos: { x: 450, y: 270 },
-        cardinalityToPos: { x: 290, y: 270 }
+        cardinalityFromPos: { x: 450, y: 205 },
+        cardinalityToPos: { x: 290, y: 205 }
     },
     {
         id: 'klassensprecher',
@@ -314,12 +314,12 @@ const relations = [
         from: 'schueler',
         to: 'klasse',
         x: 362.5,  // Mittig zwischen Schüler und Klasse
-        y: 100,    // Oben
+        y: 50,     // Oben (kompakt)
         toOffsetX: 15,  // Rechts versetzt bei Klasse
         cardinalityFrom: '1',
         cardinalityTo: '1',
-        cardinalityFromPos: { x: 450, y: 130 },
-        cardinalityToPos: { x: 290, y: 130 }
+        cardinalityFromPos: { x: 450, y: 75 },
+        cardinalityToPos: { x: 290, y: 75 }
     }
 ];
 
